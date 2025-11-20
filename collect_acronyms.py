@@ -14,10 +14,10 @@ from collections import defaultdict, Counter
 
 # Hebrew clitic prefixes (strip repeatedly at start)
 HEB_PREFIXES = ("ו","ב","כ","ל","מ","ש","ה")
-# Productive suffixes commonly seen on acronyms (extend as needed)
+# Productive suffixes commonly seen on acronyms
 HEB_SUFFIXES = ("יות","ית","ים","ות","ון","ניק","יסט","ה","ו")
 
-# Normalize various Unicode quotes to ASCII ' / "
+# Normalize various Unicode quotes
 QUOTE_MAP = {
     # single quotes / apostrophes / primes
     "\u2018": "'",  # ‘
@@ -55,7 +55,7 @@ LAT_ACR_RE       = r"(?<!\w)(?:[A-Z]{2,}(?:[-\.][A-Z0-9]{1,})*)(?!\w)"
 
 ACRONYM_RE = re.compile(f"{HEB_DBL_INTERNAL}|{HEB_SINGLE_END}|{LAT_ACR_RE}")
 
-# Simple sentence splitter (cheap and cheerful)
+# Simple sentence splitter
 SENT_SPLIT = re.compile(r"(?<=[\.\?\!])\s+|\n{2,}")
 
 # -------------------- Normalization helpers --------------------
@@ -93,13 +93,12 @@ def normalize_acronym(surface: str) -> str:
         s = strip_suffixes(s)
         s = normalize_final_forms(s)
     else:
-        # Latin: unify finals irrelevant; keep hyphens as-is (per user request)
+        # Latin: unify finals irrelevant; keep hyphens as-is
         pass
     return s
 
 def looks_like_acronym(surface: str) -> bool:
     s = surface.strip()
-    # Reject if ends with a double-quote (typographic closing mark)
     if s.endswith('"'):
         return False
     # Hebrew with INTERNAL double-quote: must have something before & after the quote
@@ -227,3 +226,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
